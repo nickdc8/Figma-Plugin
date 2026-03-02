@@ -1,7 +1,11 @@
 {
   "name": "Auto Page Numbers",
-  "id": "auto-page-numbers-nick",
+  "id": "1610308961505905949",
   "api": "1.0.0",
   "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
   "editorType": ["figma"]
 }

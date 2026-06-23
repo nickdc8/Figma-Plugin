@@ -3,8 +3,12 @@ const SETTINGS = {
   startNumber: 1,
 };
 
-function isFrame(node) {
-  return node.type === "FRAME";
+function isPageFrame(node) {
+  return (
+    node.type === "FRAME" &&
+    node.parent &&
+    (node.parent.type === "PAGE" || node.parent.type === "SECTION")
+  );
 }
 
 function sortFrames(frames) {
@@ -36,7 +40,7 @@ async function getOrCreatePageNumberNode(frame) {
 }
 
 async function run() {
-  const frames = sortFrames(figma.currentPage.children.filter(isFrame));
+  const frames = sortFrames(figma.currentPage.findAll(isPageFrame));
 
   let pageNumber = SETTINGS.startNumber;
   let updated = 0;
